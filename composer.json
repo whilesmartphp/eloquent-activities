@@ -1,0 +1,78 @@
+{
+  "name": "whilesmart/eloquent-activities",
+  "description": "Flexible activity tracking package for Laravel applications with actor-action-subject pattern",
+  "package-version": "1.0.0",
+  "keywords": [
+    "laravel",
+    "activities",
+    "activity-log",
+    "audit",
+    "tracking",
+    "php",
+    "package"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Whilesmart Team"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "laravel/framework": "^11.0|^12.0"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.24",
+    "laravel/pint": "^1.25",
+    "orchestra/testbench": "^9.0|^10.0",
+    "phpunit/phpunit": "^10.0|^11.0"
+  },
+  "suggest": {
+    "whilesmart/eloquent-roles": "For permission-based activity management"
+  },
+  "autoload": {
+    "psr-4": {
+      "Whilesmart\\Activities\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Whilesmart\\Activities\\Tests\\": "tests/",
+      "Workbench\\App\\": "workbench/app/",
+      "Workbench\\Database\\Factories\\": "workbench/database/factories/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Whilesmart\\Activities\\ActivitiesServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "@clear",
+      "@prepare"
+    ],
+    "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
+    "prepare": "@php vendor/bin/testbench package:discover --ansi",
+    "build": "@php vendor/bin/testbench workbench:build --ansi",
+    "serve": [
+      "Composer\\Config::disableProcessTimeout",
+      "@build",
+      "@php vendor/bin/testbench serve --ansi"
+    ],
+    "pint": [
+      "./vendor/bin/pint"
+    ],
+    "pint:test": [
+      "./vendor/bin/pint --test"
+    ]
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
