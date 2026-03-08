@@ -5,7 +5,6 @@ namespace Whilesmart\Activities\Tests;
 use Carbon\Carbon;
 use Faker\Factory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Orchestra\Testbench\Attributes\WithMigration;
 use Orchestra\Testbench\TestCase;
 use Whilesmart\Activities\Models\Activity;
 use Workbench\App\Models\Task;
@@ -14,7 +13,6 @@ use Workbench\App\Models\Workspace;
 
 use function Orchestra\Testbench\workbench_path;
 
-#[WithMigration]
 class ActivityScopesTest extends TestCase
 {
     use RefreshDatabase;
@@ -344,7 +342,6 @@ class ActivityScopesTest extends TestCase
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadMigrationsFrom(workbench_path('database/migrations'));
     }
 
